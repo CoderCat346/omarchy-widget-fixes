@@ -1,0 +1,9 @@
+widget "sargable day" {
+  // Fixed shape: session_message filters on native milliseconds.
+  source db = cmd("""
+    since="time_created >= :day*1000";
+    sqlite3 -readonly opencode.db "SELECT count(*) FROM session_message
+      WHERE type='assistant' AND $mid IS NOT NULL AND $since"
+  """) every 5m status optional
+  Text { text: "${db.out}" }
+}

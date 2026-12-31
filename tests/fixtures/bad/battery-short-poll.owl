@@ -1,0 +1,5 @@
+widget "short poll" {
+  // Regression fixture: pressure 1.1 polled /proc/meminfo every 2s.
+  source k = cmd("awk '/^MemTotal:/{print $2}' /proc/meminfo") every 2s
+  Text { text: "${k.out}" }
+}

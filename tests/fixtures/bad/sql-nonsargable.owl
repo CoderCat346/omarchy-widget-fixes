@@ -1,0 +1,8 @@
+widget "nonsargable day" {
+  // Regression fixture: opencode-burn 2.0.0 wrapped the indexed ms column.
+  source db = cmd("""
+    sqlite3 -readonly opencode.db "SELECT count(*) FROM session_message
+      WHERE type='assistant' AND time_created/1000 >= :day"
+  """) every 5m status optional
+  Text { text: "${db.out}" }
+}

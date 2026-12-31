@@ -1,0 +1,18 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-tests
+        run: ./tests/run
+      - name: Clean fixtures pass strict mode
+        run: ./bin/wlint --strict tests/fixtures/good
+      - name: Rule catalog
+        run: ./bin/wlint --list-rules

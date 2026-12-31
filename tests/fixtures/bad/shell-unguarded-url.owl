@@ -1,0 +1,11 @@
+widget "unguarded probe" {
+  // Regression fixture: collapsed field/model name reached curl as a URL.
+  source paid = cmd("""
+    while IFS= read -r line; do
+      pick=$(printf '%s' "$line")
+      probeu="$pick/v1"
+      curl -sS -m 6 "$probeu/balance/info" >/dev/null
+    done < candidates
+  """) every 5m status optional
+  Text { text: "${paid.out}" }
+}

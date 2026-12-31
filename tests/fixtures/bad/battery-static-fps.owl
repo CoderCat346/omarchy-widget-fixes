@@ -1,0 +1,5 @@
+app "static fps" {
+  // Regression fixture: bismuth carried a constant fps budget while idle.
+  fps: 12
+  Text { text: "idle" }
+}

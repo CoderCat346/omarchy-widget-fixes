@@ -1,0 +1,5 @@
+widget "fast clock" {
+  // Regression fixture: bismuth 1.0.1 clock every 1s.
+  source now = clock every 1s
+  Text { text: "${now}" }
+}

@@ -1,0 +1,17 @@
+widget "safe fields" {
+  // Fixed shape: US delimiter, cached opencode api, and http(s) probe guard.
+  source paid = cmd("""
+    ocfg=$HOME/.config/opencode/opencode.json
+    lmark=$HOME/.cache/opencode-burn/paid-local.v2.at
+    if [ -r "$lmark" ] && [ ! "$ocfg" -nt "$lmark" ]; then :; else
+      timeout 8 opencode api GET /api/provider >/dev/null
+    fi
+    us=$(printf '\037')
+    while IFS=$us read -r cpid cu ckey cmdl; do
+      case "$cu" in http://*|https://*) ;; *) continue ;; esac
+      probeu="$cu/v1"
+      curl -sS -m 6 "$probeu/balance/info" >/dev/null
+    done < candidates
+  """) every 5m status optional
+  Text { text: "${paid.out}" }
+}

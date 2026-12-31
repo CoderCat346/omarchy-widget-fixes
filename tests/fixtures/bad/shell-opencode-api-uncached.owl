@@ -1,0 +1,7 @@
+widget "uncached opencode api" {
+  // Regression fixture: opencode api discovery ran on every five-minute poll.
+  source paid = cmd("""
+    timeout 8 opencode api GET /api/provider | jq -r '.data[].id'
+  """) every 5m status optional
+  Text { text: "${paid.out}" }
+}

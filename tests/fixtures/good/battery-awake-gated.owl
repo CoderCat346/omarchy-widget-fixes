@@ -1,0 +1,8 @@
+widget "awake gated" {
+  // Fixed shape: time is only read behind the tap-gated awake state.
+  state awake = false
+  state wokeAt = 0
+  let anim = awake ? (time >= wokeAt ? time - wokeAt : 0) : 0
+  fps: awake ? 30 : 10
+  Text { text: "${anim}" }
+}

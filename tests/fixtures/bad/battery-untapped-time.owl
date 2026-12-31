@@ -1,0 +1,6 @@
+widget "bad time" {
+  // Regression fixture: old water/games pattern before tap-gated awake.
+  let t = time >= 0 ? time : 0
+  let bob = sin(t * 3) * 2
+  Text { text: "${bob}" }
+}

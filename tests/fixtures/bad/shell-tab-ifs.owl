@@ -1,0 +1,10 @@
+widget "tab ifs" {
+  // Regression fixture: opencode-burn 2.0.0 paid candidate reader.
+  source paid = cmd("""
+    printf '%s\t%s\t%s\n' provider https://example.test key |
+      while IFS="$(printf '\t')" read -r cpid cu ckey; do
+        printf '%s %s %s\n' "$cpid" "$cu" "$ckey"
+      done
+  """) every 5m status optional
+  Text { text: "${paid.out}" }
+}

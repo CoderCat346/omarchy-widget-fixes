@@ -1,0 +1,6 @@
+widget "slow polls" {
+  // Fixed shape: pressure 1.2 polls every 30s; bismuth clock every 30s.
+  source k = cmd("awk '/^MemTotal:/{print $2}' /proc/meminfo") every 30s
+  source now = clock every 30s
+  Text { text: "${k.out} ${now}" }
+}
